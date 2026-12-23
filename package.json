@@ -1,0 +1,19 @@
+{
+  "name": "umbria",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Escape room en 3D y primera persona para el navegador",
+  "author": "David Raffo",
+  "license": "MIT",
+  "scripts": {
+    "dev": "docker compose up --build",
+    "test": "node tests/puzles.mjs",
+    "test:partida": "node tests/partida.mjs",
+    "test:movil": "MOVIL=1 node tests/partida.mjs",
+    "test:mando": "MANDO=1 node tests/partida.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
