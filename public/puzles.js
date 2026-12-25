@@ -193,6 +193,7 @@ export function cablear(J) {
 
   J.puertas = (piso, k, q) => { const a = R.asc.find(o => o.piso === piso); a.col.on = !k; a.ab = !!k; const m = t => a.puertas.forEach(p => { p.position.x = p.userData.x0 + p.userData.k * 0.6 * t; }); if (q) return m(k); sfx('reja'); const d = a.puertas[0].position.x === a.puertas[0].userData.x0 ? 0 : 1; return tw(0.9, t => m(lerp(d, k, t))); };
   J.asc = () => { for (const a of R.asc) { const on = S().luz; a.bots.forEach((b, i) => { b.lm.emissiveIntensity = !on ? 0 : S().viaje ? i === a.piso ? 4 : 0 : 0; }); } };
+  hot(R.asc.find(a => !a.piso).reja, 'L', 'Puerta del ascensor', () => { visto('ascensor'); sfx('metal'); say('La reja está cerrada y no cede ni un dedo. Con las manos no la abro.', 3000); }, { when: () => !R.asc.find(a => !a.piso).ab });
   for (const a of R.asc) {
     const id = 'C' + a.piso, v = 'asc' + a.piso;
     hot(a.ph, id, 'Tablero del ascensor', () => { if (!S().viaje) visto('ascensor'); go(v); }, { r: 2.2 });

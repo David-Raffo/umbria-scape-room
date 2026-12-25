@@ -75,6 +75,7 @@ function lampTick(dt, snap) {
 }
 
 const abierto = p => R.asc.find(a => a.piso === p)?.ab;
+const cerrado = h => /^C\d$/.test(h.z) && h.z !== zone && !abierto(+h.z[1]);
 function visible(z) {
   const s = S(), o = {
     L: ['L'], S: ['S', 'L'], K: ['K', 'S'], C0: ['C0', 'L'],
@@ -171,7 +172,7 @@ function cast(cx, cy, lejos) {
   const v = visible(zone);
   for (const h of hots) {
     if (view ? h.v !== view : h.v || !v.includes(h.z)) continue;
-    if (h.when && !h.when()) continue;
+    if (h.when && !h.when() || !view && cerrado(h)) continue;
     const i = ray.intersectObject(h.o, false)[0];
     if (!i || !view && i.distance > (lejos ? 12 : h.r || 2.7)) continue;
     if (!view && SEG.some(g => cruza(cam.position.x, cam.position.z, i.point.x, i.point.z, g))) continue;
@@ -380,7 +381,7 @@ function marcas() {
   const all = (!!keys.Space || eye.t > 0) && !overlay() && prefs.marks > 0, show = playing && !busy && !ending && !overlay() && (all || prefs.marks === 2 && !view);
   let n = 0;
   if (show) for (const h of hots) {
-    if (h.nm || (view ? h.v !== view : h.v || h.z !== zone) || h.when && !h.when()) continue;
+    if (h.nm || (view ? h.v !== view : h.v || h.z !== zone) || h.when && !h.when() || !view && cerrado(h)) continue;
     h.o.getWorldPosition(mp);
     mq.copy(mp);
     const d = mq.distanceTo(cam.position);

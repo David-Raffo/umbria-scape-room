@@ -97,6 +97,8 @@ try {
   await snap('cuaderno');
   await cerrar();
 
+  const reja = await ev(() => { const { x, z, yaw, pitch } = G.P, a = G.R.asc[0], t = []; Object.assign(G.P, { x: a.cx, z: a.zf + 0.75, yaw: 0, pitch: -0.15 }); G.tick(0.001); G.tick(0.001); G.scene.updateMatrixWorld(true); for (let i = -19; i < 20; i++) for (let k = -19; k < 20; k++) { const c = G.cast(i / 20, k / 20); if (c) t.push(c.h.z + ' ' + G.nombre(c.h)); } Object.assign(G.P, { x, z, yaw, pitch }); G.tick(0.001); return [...new Set(t)]; });
+  ok(reja.includes('L Puerta del ascensor') && !reja.some(q => q.startsWith('C0')), 'ascensor cerrado');
   await papel('prensa', [[-1.4, 2.9], [-2.35, 2.75]]);
   await papel('inauguracion', [[-1.4, 2.2], [-1.4, -1.5], [-2.5, -3.2]]);
   await papel('damian', [[-1.2, -2.4], [1.6, -2.2], [2.6, -0.4], [2.75, 0.3]]);

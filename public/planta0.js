@@ -69,6 +69,9 @@ export function cabina(id, cx, zf, piso) {
     r.d.add(f);
     puertas.push(f);
   }
+  const reja = hit(1.34, 2.2, 0.08);
+  reja.position.set(cx, 1.1, zf + 0.2);
+  r.d.add(reja);
   const col = solid(cx - 0.75, cx + 0.75, zf + 0.12, zf + 0.28);
   const ind = pic(0.62, 0.34, 256, (c, W, H) => {
     c.fillStyle = '#2a1a10'; c.fillRect(0, 0, W, H);
@@ -81,7 +84,7 @@ export function cabina(id, cx, zf, piso) {
   agG.add(ag);
   agG.rotation.z = Math.PI / 2 - (piso + 0.5) * Math.PI / 4;
   r.d.add(agG);
-  (R.asc ||= []).push({ id, r, cx, zf, piso, bots, ph, puertas, col, p, bm });
+  (R.asc ||= []).push({ id, r, cx, zf, piso, bots, ph, puertas, reja, col, p, bm });
   return r;
 }
 
