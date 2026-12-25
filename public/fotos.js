@@ -84,13 +84,14 @@ export function fotos({ renderer, scene, zona }) {
 
   const papel = (W2, H2, f) => url(canvas(W2, H2, c => { c.fillStyle = '#efe5cb'; c.fillRect(0, 0, W2, H2); const r = rng(W2 + H2); for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(120,90,50,${r() * 0.05})`; c.fillRect(r() * W2, r() * H2, 2 + r() * 14, 1 + r() * 3); } f(c, W2, H2); }), 0.92);
   const dibuja = (c, id, x, y, s) => c.drawImage(lienzoDibujo(id, 200, '#26304a'), x - s / 2, y - s / 2, s, s);
-  IMG.piano = papel(1000, 460, (c, W2, H2) => {
+  const cancion = fin => papel(1000, 460, (c, W2, H2) => {
     c.strokeStyle = 'rgba(60,40,30,.45)'; c.lineWidth = 3;
     for (let f = 0; f < 2; f++) for (let k = 0; k < 2; k++) { const x = 40 + k * 480, y = 40 + f * 205; c.strokeRect(x, y, 440, 165); }
     c.fillStyle = c.strokeStyle = '#26304a';
     PIANO.compases.forEach((b, i) => b.forEach((n, k) => dibuja(c, PIANO.formas[n - 1], 95 + (i % 2) * 480 + k * 110, 122 + (i / 2 | 0) * 205, 78)));
-    c.fillStyle = 'rgba(140,42,20,.75)'; c.font = `600 110px ${FONT.hand}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 740, 330);
+    c.fillStyle = 'rgba(140,42,20,.75)'; c.font = `600 110px ${FONT.hand}`; c.textAlign = 'center'; c.textBaseline = 'middle'; if (fin) PIANO.fin.forEach((n, k) => dibuja(c, PIANO.formas[n - 1], 575 + k * 110, 327, 78)); else c.fillText('?', 740, 330);
   });
+  IMG.piano = cancion(false); IMG.piano2 = cancion(true);
   IMG.tubos = papel(1000, 330, (c, W2, H2) => {
     [[1, 'El agua'], [2, 'La luz']].forEach(([k, t], i) => { const x = 90 + i * 480; c.save(); c.translate(x, 40); c.fillStyle = '#59694c'; c.fillRect(0, 0, 250, 250); c.beginPath(); c.rect(0, 0, 250, 250); c.clip(); pintaTubos(c, [0, k, 0, k], 250); c.restore(); c.fillStyle = '#26304a'; c.font = `600 54px ${FONT.hand}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t, x + 268, 165); });
   });

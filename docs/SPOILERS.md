@@ -54,7 +54,7 @@
 | 10 | Timbres | Quién llamó y en qué cuarto está | Nota de Elisa, registro | Cordones 1, 2, 4 y 6. Levantadas: 9, 11 y la que no tiene número | Agujas | 5 |
 | 11 | **Caja fuerte** (grande) | Quién, dónde y cuándo | Lista del seguro, casillero, diapositivas, reloj que adelanta | Elisa, 17, 23:30 | Habitación 17, llave y acto 3 | 6 |
 | 12 | Cristales | Casar líneas | Mesa de luz | Todos en la posición del primero | Plano con la roca | 4 |
-| 13 | Tubos | Final de la canción al revés, largo de los tubos, la 17 en la peana | Piano (acto 1), nota | 4-7-5-6 | Hablar con Elisa | 3 |
+| 13 | Tubos | Final de la canción al revés, dibujos de los tubos, la 17 en la peana | Piano (acto 1), nota | Copa, casa, pez, sol | Hablar con Elisa | 3 |
 | 14 | Reloj del ala | Agujas y hora del desastre | Ropero (acto 2), vitrina (acto 1) | 23:40 | Cambiar de época | 2 |
 | 15 | Armario de incendios | Mover el ropero en 1958, leer la pared en 1998 y abrir en 1958 | Las dos épocas y una nota | 14-03-21 | Cuña | 5 |
 | 16 | Columnas | Capiteles en 1958 y basas en 1998 | Las dos épocas y el catálogo | Estrella redonda, hoja cuadrada, piña ochavada, concha redonda, hoja ochavada, piña cuadrada | Ala en pie | 5 |

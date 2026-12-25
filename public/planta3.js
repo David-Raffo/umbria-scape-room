@@ -4,7 +4,7 @@ import { ROOMS, U, CIELO, room, light, solid, seg, wall, marco, hoja, floor, tec
 import { R, hit, fundir, silla, sillon, nota, placaTx, pegatina, dibuja, figura, caballo } from './muebles.js';
 import { rueda, cifra, DIEZ, boton, cabina, arbol } from './planta0.js';
 import { cuarto17, cuadro } from './planta1.js';
-import { COLUMNAS, LADERA } from './logic.js';
+import { PIANO, COLUMNAS, LADERA } from './logic.js';
 
 export const TX = 80;
 export const LARGOS = [5, 2, 8, 1, 7, 4, 6, 3];
@@ -135,8 +135,8 @@ function taller() {
 
   const tu = group(77.2, 1.55, 3.95, Math.PI); r.d.add(tu);
   const ts = new THREE.Group(); ts.add(box(1.8, 0.1, 0.06, M.maho, 0, 0.56, 0.02, 0.01), box(1.8, 1.24, 0.03, M.dark, 0, -0.05, 0, 0.01)); R.silb = [];
-  LARGOS.forEach((l, i) => { const x = -0.77 + i * 0.22, h = 0.2 + (9 - l) * 0.095, g = group(x, 0, 0); ts.add(cyl(0.03, 0.03, h, M.copper, x, 0.5 - h / 2, 0.06, 18), cyl(0.036, 0.036, 0.03, M.brass, x, 0.5, 0.06, 18)); const bo = group(x, 0.5 - h - 0.03, 0.06); bo.add(lathe([[0.03, 0.06], [0.034, 0.02], [0.05, -0.02], [0.046, -0.02], [0.02, 0.02]], M.brass, 0, 0, 0, 20)); tu.add(bo); const hh = hit(0.2, h + 0.18, 0.16, 0, h / 2, 0); bo.add(hh); R.silb.push({ g: bo, h: hh, l }); });
-  tu.add(fundir(ts)); R.silL = [0, 1, 2, 3].map(i => { const mt = new THREE.MeshStandardMaterial({ color: 0x2a1a14, emissive: 0xffb050, emissiveIntensity: 0, roughness: 0.4 }); tu.add(sph(0.018, mt, -0.12 + i * 0.08, -0.6, 0.03, 12)); return mt; });
+  LARGOS.forEach((l, i) => { const x = -0.77 + i * 0.22, h = 0.2 + (9 - l) * 0.095, g = group(x, 0, 0); ts.add(cyl(0.03, 0.03, h, M.copper, x, 0.5 - h / 2, 0.06, 18), cyl(0.036, 0.036, 0.03, M.brass, x, 0.5, 0.06, 18)); const bo = group(x, 0.5 - h - 0.03, 0.06); bo.add(lathe([[0.03, 0.06], [0.034, 0.02], [0.05, -0.02], [0.046, -0.02], [0.02, 0.02]], M.brass, 0, 0, 0, 20)); tu.add(bo); const hh = hit(0.2, h + 0.18, 0.16, 0, h / 2, 0); bo.add(hh); const pl = group(x, 0.41, 0.1); pl.add(box(0.15, 0.15, 0.012, M.brass, 0, 0, 0, 0.006), box(0.132, 0.132, 0.006, M.cream, 0, 0, 0.006, 0.003), pegatina(PIANO.formas[l - 1], 0.115, '#7a1a24', 0, 0, 0.0105)); tu.add(pl); R.silb.push({ g: bo, h: hh, l }); });
+  tu.add(fundir(ts)); R.silL = [0, 1, 2, 3].map(i => { const q = group(0.21 + i * 0.16, -0.56, 0.03); q.add(box(0.14, 0.14, 0.014, M.brass, 0, 0, 0, 0.006), box(0.122, 0.122, 0.006, M.black, 0, 0, 0.007, 0.003)); const d = PIANO.formas.map(f => { const m = pegatina(f, 0.1, '#ffd58a', 0, 0, 0.0115, { emissive: 0xffb050, emissiveIntensity: 0.5 }); m.visible = false; q.add(m); return m; }); tu.add(q); return d; });
   const p17 = placaTx(0.16, 0.08, 96, [{ t: '17', s: 0.48, y: 0.55 }]); p17.position.set(1.12, 0.05, 0.03);
   const pea = group(1.12, -0.35, 0.16); pea.add(box(0.36, 0.05, 0.34, M.maho, 0, 0, 0, 0.012), tube([[0, 0.02, -0.14], [0, 0.2, -0.13], [-0.1, 0.3, -0.12], [-0.22, 0.32, -0.12]], 0.018, M.copper, 14), box(0.05, 0.24, 0.05, M.maho, 0, -0.13, -0.1, 0.01)); tu.add(p17, fundir(pea)); R.peH = hit(0.42, 0.5, 0.4, 1.12, -0.18, 0.16); tu.add(R.peH);
   R.pe17 = cuarto17(); R.pe17.scale.setScalar(0.05); R.pe17.position.set(1.12, -0.32, 0.18); R.pe17.visible = false; tu.add(R.pe17);

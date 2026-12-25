@@ -155,11 +155,11 @@ export function cablear(J) {
   J.ascListo = () => S().puestoC && S().puestoP && S().luz;
 
   hot(R.pianoHit, 'S', 'Piano', () => { visto('piano'); go('piano'); }, { r: 2.8 });
-  R.teclas.forEach((t, i) => hot(t.h, 'S', 'Tecla', () => {
+  R.teclas.forEach((t, i) => hot(t.h, 'S', 'Tecla ' + { luna: 'de la luna', pino: 'del pino', llave: 'de la llave', copa: 'de la copa', pez: 'del pez', sol: 'del sol', casa: 'de la casa', hoja: 'de la hoja' }[L.PIANO.formas[i]], () => {
     J.nota(i); const k = t.k = (t.k || 0) + 1; tw(0.22, q => { if (t.k === k) t.g.rotation.x = Math.sin(q * Math.PI) * 0.05; });
     if (S().piaO) return;
     const p = S().pia; p.push(i + 1); if (p.length > 4) p.shift();
-    if (igual(p, L.PIANO.fin)) { S().piaO = true; save(); busy(1); wait(700).then(async () => { bien('La última nota se queda en el aire, y debajo de las teclas se suelta un cajón.'); sfx('wood'); await tw(0.8, q => J.cajon(q)); busy(-1); }); }
+    if (igual(p, L.PIANO.fin)) { S().piaO = true; save(); busy(1); wait(700).then(async () => { bien('La última nota se queda en el aire, y debajo de las teclas se suelta un cajón. Apunto en la hoja el compás que faltaba.', 5000); sfx('wood'); await tw(0.8, q => J.cajon(q)); busy(-1); }); }
   }, { v: 'piano' }));
   J.cajon = q => { R.cajon.position.z = 0.12 + q * 0.2; R.cajon.position.y = 0.6; R.cabina.visible = !S().cab && q > 0.02; };
   hot(R.cabina.userData.hit, 'S', 'Ascensor en miniatura', () => { S().cab = true; R.cabina.visible = false; tomar('cabina', 'Un ascensor del tamaño de una caja de cerillas. Esta es una de las piezas que faltaban.'); }, { v: 'piano', pri: 3, when: () => S().piaO && !S().cab });
@@ -296,13 +296,14 @@ export function cablear(J) {
   hot(R.silHit, 'T', 'Tubos para hablar', () => { visto('silbatos'); go('sil'); }, { r: 2.8 });
   hot(R.peH, 'T', () => S().peana ? 'Peana' : 'Peana vacía', () => { if (S().peana) return say('Está bien puesta. La luz de la ventana ni ha parpadeado.', 2400); if (!S().c17) return say('Una peana vacía con un tubo que acaba justo encima. Aquí se ponía algo del tamaño de una habitación pequeña.'); S().peana = true; save(); sfx('pone'); J.peana(); say('La dejo en la peana con mucho cuidado. El tubo le queda justo encima del tejado.'); }, { v: 'sil', when: () => !S().puesta });
   J.peana = () => { R.pe17.visible = S().peana && !S().puesta; J.cuaderno(); };
-  const led = n => R.silL.forEach((m, i) => { m.emissiveIntensity = i < n ? 4 : 0; });
-  R.silb.forEach(s => hot(s.h, 'T', 'Tubo', async () => {
+  J.silV = () => R.silL.forEach((d, i) => d.forEach((m, k) => { m.visible = (S().talk ? L.LLAMADA : S().sil)[i] === k + 1; }));
+  const TB = { luna: 'de la luna', pino: 'del pino', llave: 'de la llave', copa: 'de la copa', pez: 'del pez', sol: 'del sol', casa: 'de la casa', hoja: 'de la hoja' };
+  R.silb.forEach(s => hot(s.h, 'T', 'Tubo ' + TB[L.PIANO.formas[s.l - 1]], async () => {
     if (busy()) return; J.silba(s.l); tw(0.2, t => { s.g.position.z = 0.06 + Math.sin(t * Math.PI) * 0.02; });
-    if (S().talk) return; const p = S().sil; p.push(s.l); led(p.length); if (p.length < 4) return;
-    busy(1); await wait(600); const ok = igual(p, L.LLAMADA); S().sil = []; led(0);
-    if (!ok) { busy(-1); return mal('Espero con la oreja pegada al tubo. No contesta nadie.', 2400); }
-    if (!S().peana) { busy(-1); return say('Esta vez suena distinto, como si llegara a alguna parte. Pero el tubo del 17 acaba en una peana vacía.', 5500); }
+    if (S().talk) return; const p = S().sil; p.push(s.l); J.silV(); if (p.length < 4) return;
+    busy(1); await wait(600); const ok = igual(p, L.LLAMADA); S().sil = [];
+    if (!ok) { busy(-1); J.silV(); return mal('Espero con la oreja pegada al tubo. No contesta nadie. Pruebo otra vez desde el principio.', 2800); }
+    if (!S().peana) { busy(-1); J.silV(); return say('La llamada es esta, seguro. Pero el tubo del 17 acaba en una peana vacía, y ahí falta el cuarto.', 5500); }
     S().talk = true; save(); bien(); await wait(1500); busy(-1); nuevo('charla'); read('charla');
   }, { v: 'sil' }));
 
@@ -375,7 +376,7 @@ export function cablear(J) {
   J.luz = q => { const o = S().luz; BOMBILLA.lista.forEach(({ m, k }) => { m.emissiveIntensity = o ? k : 0; }); for (const h of [...R.haloL, ...R.haloS, ...R.haloK, ...R.haloG, ...R.haloH, ...R.haloR, ...R.haloD]) h.visible = o; mA.lz.material.emissiveIntensity = o ? 3 : 0; LIGHTS.forEach(l => { if (l.luz) l.off = !o; }); J.fusLed(); };
   J.sync = () => {
     const s = S(); J.vitrina(s.vitO ? 1 : 0); mA.pS.rotation.y = Math.PI / 2 + (s.puertaS ? 1.7 : 0); R.puertaS.rotation.y = Math.PI / 2 + (s.puertaS ? 1.75 : 0); R.colS.on = !s.puertaS; mA.pK.rotation.y = s.salO ? 1.8 : 0; R.puertaK.rotation.y = s.salO ? 1.8 : 0; R.colK.on = !s.salO; J.muebles(1);
-    mA.cab.visible = s.puestoC; mA.con.visible = s.puestoP; J.cajon(s.piaO ? 1 : 0); J.luz(); J.plomo(); s.sec = []; s.sil = []; s.pia = []; led(0);
+    mA.cab.visible = s.puestoC; mA.con.visible = s.puestoP; J.cajon(s.piaO ? 1 : 0); J.luz(); J.plomo(); s.sec = []; s.sil = []; s.pia = []; J.silV();
     for (const a of R.asc) J.puertas(a.piso, a.piso === 0 && !s.viaje ? +J.ascListo() : a.piso === s.piso ? 1 : 0, 1); J.asc();
     R.puertaH.rotation.y = Math.PI / 2 + (s.puertaH ? 1.75 : 0); R.colH.on = !s.puertaH; J.puertasG(1); J.lampara(1); J.pantalla(); J.bander(1); J.trampa(s.timO ? 1 : 0); J.panel(s.panel ? 1 : 0); J.cajaP(s.cajaO ? 1 : 0);
     for (let i = 0; i < 4; i++) J.cristal(i, 1); J.cruces(); J.peana(); J.relojT(); J.armario(s.armO ? 1 : 0); R.m17.visible = s.puesta; J.alaVis(); J.ladV(); J.bolas(s.ladO); J.bandejas.forEach(b => { b.sel = null; b.pinta(1); });

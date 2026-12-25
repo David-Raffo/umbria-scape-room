@@ -276,7 +276,7 @@ function close() {
 }
 function visor(src) { const o = overlay(); sobre = o?.id; o?.classList.remove('on'); $('#visor img').src = src; $('#visor').classList.add('on'); }
 const raya = x => x.replace(/(\S)—/g, '$1\u2060—').replace(/—(\S)/g, '—\u2060$1');
-const cuerpo = id => { const n = PAPELES[id]; return `<h3>${n.t}</h3><div class="tx">${n.img ? `<img class="fo" src="${IMG[n.img]}" alt="${n.t}">` : ''}${n.b.map(x => `<p>${raya(x)}</p>`).join('')}</div>`; };
+const cuerpo = id => { const n = PAPELES[id]; return `<h3>${n.t}</h3><div class="tx">${n.img ? `<img class="fo" src="${IMG[id === 'piano' && S().piaO ? 'piano2' : n.img]}" alt="${n.t}">` : ''}${n.b.map(x => `<p>${raya(x)}</p>`).join('')}</div>`; };
 const ata = e => e.querySelectorAll('.fo').forEach(i => i.onclick = ev => { ev.stopPropagation(); visor(i.src); });
 let pienso = null;
 function leido(id) { if (!S().leidos.includes(id)) { S().leidos.push(id); if (PENSAR[id]) pienso = PENSAR[id]; save(); } if (!S().papers.some(p => !S().leidos.includes(p))) $('#leg [data-open=inv]').classList.remove('new'); }

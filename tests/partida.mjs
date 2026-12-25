@@ -231,6 +231,7 @@ try {
   await andar([78.2, 2.4], [81.6, 1.9]);
   await usar('R.notas.ausencias.h', ''); await cerrar();
   await papel('armario', [[83.2, 2.5]]);
+  ok(await ev(() => G.R.silL.every((d, i) => d.findIndex(m => m.visible) + 1 === [4, 7, 5, 6][i])), 'dibujos de la llamada');
   ok(await ev(() => { G.J.hots.find(h => h.o === G.R.ladHit).act(); return !G.view && document.querySelector('#say').textContent.includes('cuña'); }), 'ladera cerrada sin la cuña');
   await andar([83.4, 0], [83.5, -2.6]); await usar('R.notas.reloj.h', 'El reloj'); await cerrar(); await andar([81.9, -2.6]); await usar('R.notas.columnas.h', 'Las columnas'); await snap('papel-columnas'); await cerrar();
   await andar([82.6, -2.5]); await usar('R.relHit', 'Reloj'); await settle(); await ruedas('relW', 'rel', L.RELOJ); await snap('reloj-ala'); await tocar('R.relB.userData.hit', 'Poner'); await sl(700); await settle(); await sl(200); await settle(); ok((await S()).relO && (await S()).ep === 1, 'aquella noche'); await salir();

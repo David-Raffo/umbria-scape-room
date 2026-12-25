@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The speaking tubes show the piano drawings and the ones already played, and the notebook keeps the end of the song.
 - The first letter explains how to write the time on the display case.
 - The letter in the safe explains what happened more clearly.
 - The slope cannot be started without the stone wedge, and Nuria says where to look for it.
