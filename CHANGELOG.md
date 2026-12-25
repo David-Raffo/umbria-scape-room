@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The first letter explains how to write the time on the display case.
+- The lift notebook tells the last trip stop by stop.
 - The door at the back of the ballroom says what is missing once nothing blocks it.
 
 ### Fixed
