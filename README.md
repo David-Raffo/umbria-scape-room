@@ -71,6 +71,7 @@ There is nothing to install and nothing to download. Every texture, model and so
 | Click a piece, then a place | Pick the piece up and put it there |
 | <kbd>Space</kbd> | Hold to reveal everything you can use |
 | Right click or <kbd>Q</kbd> | Step back from a mechanism |
+| <kbd>R</kbd> | Put the ballroom furniture back where it was (on the model) |
 | <kbd>F</kbd> | Notebook |
 | <kbd>H</kbd> | Hints |
 | <kbd>Esc</kbd> | Pause and settings |
@@ -98,7 +99,7 @@ Landscape works best. On Android the game goes full screen as soon as you turn t
 | Right stick | Look |
 | A / ✕ | Use |
 | B / ○ | Back or close |
-| Y / △ | Hold to show everything you can use |
+| Y / △ | Hold to show everything you can use. On the ballroom model, put the furniture back |
 | X / □ | Notebook |
 | LB RB / L1 R1 | Tabs, and next or previous piece in puzzles |
 | View / Create | Hints |

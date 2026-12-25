@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Button to put the ballroom furniture back where it was, also on <kbd>R</kbd> and on Y / △.
+
+### Changed
+
+- The first letter explains how to write the time on the display case.
+- The door at the back of the ballroom says what is missing once nothing blocks it.
+
+### Fixed
+
+- The lift panel and notebook could be used through the closed gate.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

@@ -71,6 +71,7 @@ No hay nada que instalar ni que descargar. Todas las texturas, los modelos y los
 | Clic en una pieza y luego en un sitio | Coger la pieza y ponerla ahí |
 | <kbd>Espacio</kbd> | Mantener para ver todo lo que se puede usar |
 | Clic derecho o <kbd>Q</kbd> | Alejarte de un mecanismo |
+| <kbd>R</kbd> | Recolocar los muebles del salón (en la maqueta) |
 | <kbd>F</kbd> | Cuaderno |
 | <kbd>H</kbd> | Pistas |
 | <kbd>Esc</kbd> | Pausa y ajustes |
@@ -98,7 +99,7 @@ Es mejor jugar en horizontal. En Android el juego se pone a pantalla completa al
 | Stick derecho | Mirar |
 | A / ✕ | Usar |
 | B / ○ | Volver o cerrar |
-| Y / △ | Mantener para ver todo lo que se puede usar |
+| Y / △ | Mantener para ver todo lo que se puede usar. En la maqueta del salón, recolocar los muebles |
 | X / □ | Cuaderno |
 | LB RB / L1 R1 | Pestañas y, en los puzles, pieza anterior o siguiente |
 | Vista / Create | Pistas |

@@ -25,7 +25,7 @@ export function setupPad(g) {
   const was = {}, rep = {}, orig = new Map(); let foc = null, box = null, mine = false, lastRect = null, ctl = null, how = null;
   const keep = e => { if (e && !orig.has(e)) orig.set(e, e.textContent); return e; };
   const label = () => {
-    const L = { '#leg [data-open=inv] kbd': 'x', '#leg [data-open=hint] kbd': 'se', '#leg [data-open=set] kbd': 'st', '#back kbd': 'b' };
+    const L = { '#leg [data-open=inv] kbd': 'x', '#leg [data-open=hint] kbd': 'se', '#leg [data-open=set] kbd': 'st', '#back kbd': 'b', '#reco kbd': 'y' };
     for (const q in L) { const e = keep($(q)); if (e) e.textContent = pad.on ? N()[L[q]] : orig.get(e); }
     const c = $('#tctl .ctl'); ctl ??= c.innerHTML; c.innerHTML = pad.on ? CTL().map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('') : ctl;
     const h = $('#menu .how'); how ??= h.textContent; h.textContent = pad.on ? `Mando conectado. Pulsa ${N().a} para empezar.${navigator.userActivation?.hasBeenActive === false ? (matchMedia('(pointer:coarse)').matches ? ' Toca antes la pantalla para que haya sonido.' : ' Haz antes un clic para que haya sonido.') : ''}` : how;
@@ -61,7 +61,7 @@ export function setupPad(g) {
   }
   function close(D, hit) {
     const L = g.items(), S = $('#sel'); let s = L.find(o => o.h === pad.sel) || L.sort((a, b) => a.x - b.x || a.y - b.y)[0]; pad.sel = s?.h || null; S.classList.toggle('on', !!s && !g.busy());
-    if (hit.b) return g.leave(); if (!s) return; if (hit.lb || hit.rb) { const O = [...L].sort((a, b) => Math.round(a.y / 40) - Math.round(b.y / 40) || a.x - b.x), n = O[(O.indexOf(s) + (hit.rb ? 1 : O.length - 1)) % O.length]; pad.sel = n.h; s = n; g.sfx('tick'); }
+    if (hit.b) return g.leave(); if (hit.y && g.view() === 'maqS') return g.recoloca(); if (!s) return; if (hit.lb || hit.rb) { const O = [...L].sort((a, b) => Math.round(a.y / 40) - Math.round(b.y / 40) || a.x - b.x), n = O[(O.indexOf(s) + (hit.rb ? 1 : O.length - 1)) % O.length]; pad.sel = n.h; s = n; g.sfx('tick'); }
     if (!g.busy()) {
       const w = s.h.ax === 'y', p = s.h.ax === 'x';
       if (w && (D.u || D.d)) s.h.turn(D.d ? 1 : -1); else if (p && (D.l || D.r)) s.h.turn(D.r ? 1 : -1); else for (const [q, x, y] of [['l', -1, 0], ['r', 1, 0], ['u', 0, -1], ['d', 0, 1]]) if (D[q]) { const n = near([s.x, s.y], L.filter(o => o !== s), x, y); if (n) { s = n; pad.sel = n.h; g.sfx('tick'); } }

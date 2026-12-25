@@ -129,13 +129,14 @@ export function cablear(J) {
     const w = p.d ? 0.42 : p.n * 0.75 - 0.1, d = p.d ? p.n * 0.75 - 0.1 : 0.42, c = R.muebles[i].col;
     c.x0 = x - w; c.x1 = x + w; c.z0 = z - d; c.z1 = z + d; c.on = true;
   });
+  J.recoloca = () => { if (busy() || S().salO || igual(S().sal, L.SALON.inicio)) return; S().sal = [...L.SALON.inicio]; save(); sfx('arrastra'); J.muebles(); J.recoVe(); };
   mA.piezas.forEach((o, i) => {
     const p = L.SALON.piezas[i];
     const t = s => {
       if (busy() || S().salO) return;
       if (!L.puedeMover(S().sal, i, s)) { sfx('metal'); const g = o.g, a = g.position.clone(); tw(0.2, k => { g.position[p.d ? 'z' : 'x'] = a[p.d ? 'z' : 'x'] + Math.sin(k * Math.PI) * 0.12 * s; }); return; }
-      S().sal[i] += s; save(); sfx('arrastra'); J.muebles();
-      if (L.hayPaso(S().sal)) { S().salO = true; save(); busy(1); wait(550).then(async () => { bien(); tw(0.6, k => { mA.pK.rotation.y = k * 1.8; }); sfx('creak'); tw(1.5, k => { R.puertaK.rotation.y = k * 1.8; }); R.colK.on = false; await wait(700); busy(-1); say('Al otro lado de la pared se oye arrastrar el último mueble. Ya se puede cruzar el salón, y la puerta del fondo se ha abierto.'); }); }
+      S().sal[i] += s; save(); sfx('arrastra'); J.muebles(); J.recoVe();
+      if (L.hayPaso(S().sal)) { S().salO = true; save(); J.recoVe(); busy(1); wait(550).then(async () => { bien(); tw(0.6, k => { mA.pK.rotation.y = k * 1.8; }); sfx('creak'); tw(1.5, k => { R.puertaK.rotation.y = k * 1.8; }); R.colK.on = false; await wait(700); busy(-1); say('Al otro lado de la pared se oye arrastrar el último mueble. Ya se puede cruzar el salón, y la puerta del fondo se ha abierto.'); }); }
     };
     hot(o.h, 'L', muebleN[p.t], q => { const c = o.h.getWorldPosition(V()); t((p.d ? q.point.z >= c.z : q.point.x >= c.x) ? 1 : -1); }, { v: 'maqS', ax: p.d ? 'y' : 'x', turn: t, paso: 44, when: () => !S().salO });
   });
@@ -163,7 +164,7 @@ export function cablear(J) {
   J.cajon = q => { R.cajon.position.z = 0.12 + q * 0.2; R.cajon.position.y = 0.6; R.cabina.visible = !S().cab && q > 0.02; };
   hot(R.cabina.userData.hit, 'S', 'Ascensor en miniatura', () => { S().cab = true; R.cabina.visible = false; tomar('cabina', 'Un ascensor del tamaño de una caja de cerillas. Esta es una de las piezas que faltaban.'); }, { v: 'piano', pri: 3, when: () => S().piaO && !S().cab });
 
-  hot(R.puertaKHit, 'S', 'Puerta del fondo', () => say('Hay una puerta ahí detrás, pero con tanto mueble delante no la abro ni con mi hermano empujando.'), { r: 2.4, when: () => !S().salO });
+  hot(R.puertaKHit, 'S', 'Puerta del fondo', () => say(L.ocupado(S().sal).has(L.SALON.cocina[1] * L.SALON.n + L.SALON.cocina[0]) ? 'Hay una puerta ahí detrás, pero con tanto mueble delante no la abro ni con mi hermano empujando.' : 'La puerta ya está despejada, pero sigue atrancada. Falta dejar un pasillo libre entre los muebles, desde la entrada del salón hasta aquí. Eso se hace en la maqueta.'), { r: 2.4, when: () => !S().salO });
   hot(R.puertaSHit, 'L', 'Puerta del salón', () => say('Ni pomo ni cerradura. La empujo con el hombro y no se entera.'), { r: 2.6, when: () => !S().puertaS });
   hot(R.hornoHit, 'K', 'Cocina eléctrica', () => say('Cuatro fuegos y dos hornos, y todo limpio como una patena. Benita no dejaba nada para mañana.')); hot(R.neveraHit, 'K', 'Nevera', () => say('Lleva cuarenta años cerrada, y por mí puede seguir así otros cuarenta.'));
 

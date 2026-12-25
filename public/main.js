@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { V, clamp, lerp, rng, box, group } from './util.js';
 import { buildMaterials } from './mats.js';
+import { SALON } from './logic.js';
 import { U, ROOMS, SEG, BOXES, LIGHTS, ZONES, zoneOf, freeze } from './level.js';
 import { R, figura, caballo } from './muebles.js';
 import { planta0 } from './planta0.js';
@@ -216,8 +217,10 @@ document.addEventListener('pointerlockchange', () => {
   hud();
 });
 
+const recoVe = () => { $('#reco').hidden = !playing || view !== 'maqS' || S().salO || S().sal.join() === SALON.inicio.join(); };
 function hud() {
   $('#back').hidden = !view || !VW[view];
+  recoVe();
   document.body.classList.toggle('mira', !!view);
   const w = playing && !view && !ending;
   $('#ret').hidden = !w || drag && !pad.on;
@@ -414,7 +417,7 @@ function giraRueda(w, i, dir) {
 }
 
 const J = {
-  hot, hots, zoom, go, leave, say, tw, wait, sfx: A.sfx, nota: A.nota, silba: A.silba, read, save, visto, giraRueda, dicho, lupa, bandejas: [],
+  hot, hots, zoom, go, leave, say, tw, wait, sfx: A.sfx, nota: A.nota, silba: A.silba, read, save, visto, giraRueda, dicho, lupa, recoVe, bandejas: [],
   busy: n => { if (n) busy += n; return busy; }, nuevo: id => apunta(id), tomar, cuaderno: () => { if (overlay()) cuaderno(); }, vis: () => { visKey = ''; vis(); }, mira() { },
   piso: () => P.x < 20 ? 0 : P.x < 60 ? 1 : 3,
   mueve(dx, dz) { P.x += dx; P.z += dz; cur.p.x += dx; cur.p.z += dz; const v = view?.replace(/\d$/, '') + J.piso(); if (VW[v]) view = v; zone = zoneOf(P.x, P.z) || zone; visKey = ''; vis(); lampTick(1, true); lampTick(1, true); },
@@ -664,12 +667,14 @@ function ui() {
   });
   addEventListener('contextmenu', e => { e.preventDefault(); if (overlay()) close(); else if (playing) leave(); });
   $('#back').onclick = () => leave();
+  $('#reco').onclick = () => J.recoloca();
   $('#cta').onclick = () => { $('#cta').hidden = true; lock(); };
   addEventListener('keydown', e => {
     if (!playing || ending || e.ctrlKey || e.metaKey || e.altKey) return;
     const c = e.code, o = overlay(), P2 = $('#panel').classList.contains('on');
     if (/^(Arrow|Space|Tab)/.test(c) && e.target.type !== 'range') e.preventDefault();
     if (e.repeat) return;
+    if (c === 'KeyR' && view === 'maqS' && !overlay()) { J.recoloca(); return; }
     if (c === 'KeyM') { prefs.mute = !prefs.mute; vol(); return; }
     if (c === 'Escape') { if (performance.now() - unlockAt < 300) return; if (o) close(); else if (!busy) panel('set'); return; }
     if (c === 'KeyF' || c === 'KeyI' || c === 'KeyH') { const t = c === 'KeyH' ? 'hint' : 'inv'; if (P2 && tabNow === t) close(); else if (!busy && !(o && o.id !== 'panel' && o.id !== 'note')) { alCerrar = null; panel(t); } return; }
@@ -707,7 +712,7 @@ function ui() {
   $('#cont').onclick = () => { if (TOUCH) wide(); sigue(); };
   $('#start').onclick = () => { if (TOUCH) wide(); prologo(); };
   poll = setupPad({
-    playing: () => playing, ending: () => ending, busy: () => busy, view: () => view, tab: () => tabNow, sfx: A.sfx, panel, close, leave,
+    playing: () => playing, ending: () => ending, busy: () => busy, view: () => view, tab: () => tabNow, sfx: A.sfx, panel, close, leave, recoloca: () => J.recoloca(),
     mode(v) { if (v) { free(); $('#cta').hidden = true; } else { hov = null; $('#ret').classList.remove('on'); $('#rl').classList.remove('on'); } if (tu.cur) { $('#tut').classList.remove('on'); tu.cur = null; tu.gap = 0.2; } for (const e of mkE) e.a = null; hud(); if (playing) A.initAudio(); },
     wake() { if (playing || $('#pro').classList.contains('on')) A.initAudio(); },
     found() { if (playing && !ending) say('Mando conectado.', 2400); else $('#menu .how').textContent = 'Mando conectado. Pulsa cualquier botón.'; },

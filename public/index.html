@@ -67,7 +67,8 @@ button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 #mk div.all span{display:block}
 svg.i{width:22px;height:22px;fill:none;stroke:var(--cream);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #back{position:absolute;left:18px;top:16px;background:rgba(24,11,14,.72);border:1px solid rgba(212,154,98,.42);border-radius:24px;height:46px;padding:0 20px 0 14px;display:flex;align-items:center;gap:8px;transition:background .2s}
-#back:hover{background:rgba(92,30,40,.95)}
+#back:hover,#reco:hover{background:rgba(92,30,40,.95)}
+#reco{position:absolute;left:18px;top:72px;background:rgba(24,11,14,.72);border:1px solid rgba(212,154,98,.42);border-radius:24px;height:46px;padding:0 20px 0 14px;display:flex;align-items:center;gap:8px;transition:background .2s}
 #ret{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,246,226,.75);box-shadow:0 0 3px #000;pointer-events:none!important;transition:all .12s}
 #ret.on{width:30px;height:30px;margin:-15px;background:transparent;border:2px solid #ffd9a0}
 #rl{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);padding:3px 12px;background:rgba(20,9,11,.82);border-radius:4px;font-size:17px;pointer-events:none!important;opacity:0;transition:opacity .12s;white-space:nowrap}
@@ -145,6 +146,7 @@ input[type=range]{width:100%;accent-color:#d49a62;height:28px;cursor:pointer}
 #tb{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));display:flex;gap:9px}
 #tb button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(24,11,14,.62);border:1px solid rgba(212,154,98,.42)}
 #tb button:active{background:rgba(92,30,40,.95)}
+.touch #reco{top:calc(70px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));height:48px}
 .touch #back{top:calc(12px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));height:48px}
 .touch #say{bottom:calc(14px + env(safe-area-inset-bottom));font-size:17px;max-width:min(46vw,560px);padding:8px 16px}
 .touch #tut{top:calc(12px + env(safe-area-inset-top));font-size:17px;padding:9px 16px;gap:12px;max-width:calc(100vw - 500px);min-width:290px;line-height:1.25}
@@ -271,6 +273,7 @@ body.mira #say{bottom:14px}
 </section>
 <div id="hud">
   <button id="back" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>Volver <kbd>Q</kbd></button>
+  <button id="reco" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg>Recolocar muebles <kbd>R</kbd></button>
   <div id="mk"></div>
   <div id="tut" role="status"></div>
   <div id="leg">
