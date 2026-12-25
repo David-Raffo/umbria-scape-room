@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The wall between the workshop and the east wing was missing when seen from the wing.
+- The fire cupboard code can still be read after repairing the columns.
+- The workshop clock points to the small clock once it has been used.
 - The lift panel and notebook could be used through the closed gate.
 
 ## [1.0.0] - 2026-12-23
