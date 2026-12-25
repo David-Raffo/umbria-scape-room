@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The first letter explains how to write the time on the display case.
 - The letter in the safe explains what happened more clearly.
+- The slope cannot be started without the stone wedge, and Nuria says where to look for it.
 - The door at the back of the ballroom says what is missing once nothing blocks it.
 
 ### Fixed

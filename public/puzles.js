@@ -348,7 +348,7 @@ export function cablear(J) {
   };
   hot(R.hueco17, 'T', () => S().puesta ? 'La 17' : S().c17 ? 'Poner la habitación' : 'Hueco vacío', pie17, { v: 'ala', when: () => !S().puesta });
 
-  hot(R.ladHit, 'T', 'Maqueta de la ladera', () => { visto('ladera'); go('lad'); }, { r: 2.6 });
+  hot(R.ladHit, 'T', 'Maqueta de la ladera', () => { visto('ladera'); if (!S().cuna) { visto('armario'); return say('Aquí falta la cuña de piedra, y sin ella da igual cómo ponga lo demás. Don Evaristo la guardó en el armario de incendios del ala este. Primero la cuña.', 6000); } go('lad'); }, { r: 2.6 });
   const RK = L.LADERA.rocas, nomL = { c: 'Cuña', p: 'Pinar', m: 'Muro' };
   const orient = i => { const f = R.lad[i]; return f.t === 'm' ? S().gir[i] ? 'r' : 'l' : f.t; };
   J.ladB = bandeja({
